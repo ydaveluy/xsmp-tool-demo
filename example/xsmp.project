@@ -1,0 +1,5 @@
+project 'demo-tool-example' using 'ECSS_SMP_2025'
+
+source 'smdl'
+tool 'demo-tool'
+

@@ -1,0 +1,62 @@
+{
+    "name": "xsmp-tool-demo",
+    "displayName": "XSMP Tool Demo",
+    "description": "Demonstration XSMP Modeler tool with a generator and validator.",
+    "version": "0.1.0",
+    "publisher": "ydaveluy",
+    "author": "Yannick Daveluy",
+    "type": "module",
+    "private": true,
+    "license": "MIT",
+    "repository": "https://github.com/ydaveluy/xsmp-tool-demo.git",
+    "categories": [
+        "Programming Languages"
+    ],
+    "keywords": [
+        "XSMP",
+        "XSMP Modeler",
+        "VS Code"
+    ],
+    "engines": {
+        "vscode": "^1.82.0",
+        "node": ">=22.13.0"
+    },
+    "extensionDependencies": [
+        "ydaveluy.xsmp-modeler"
+    ],
+    "contributes": {
+        "xsmp": [
+            {
+                "descriptor": "./lib/demo.xsmptool",
+                "handler": "./lib/contributor.js",
+                "apiVersion": "^1.0.0",
+                "wizard": {
+                    "label": "Demo Tool",
+                    "description": "Demonstrates a custom XSMP generator and validator."
+                }
+            }
+        ]
+    },
+    "files": [
+        "LICENSE",
+        "README.md",
+        "lib",
+        "package.json"
+    ],
+    "scripts": {
+        "clean": "node -e \"fs.rmSync('lib', { recursive: true, force: true })\"",
+        "build": "npm run clean && tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+        "watch": "tsc --watch -p tsconfig.json",
+        "package": "npm run build && vsce package --no-dependencies"
+    },
+    "dependencies": {
+        "@xsmp/core": "^2.0.0",
+        "langium": "4.2.4"
+    },
+    "devDependencies": {
+        "@types/node": "^25.6.0",
+        "@vscode/vsce": "^3.9.1",
+        "typescript": "^6.0.3"
+    }
+}
+

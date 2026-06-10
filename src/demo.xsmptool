@@ -1,0 +1,9 @@
+/**
+ * Demo XSMP tool.
+ *
+ * Enable it in xsmp.project with:
+ *
+ * tool 'demo-tool'
+ */
+tool 'demo-tool'
+

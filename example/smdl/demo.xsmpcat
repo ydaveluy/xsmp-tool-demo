@@ -1,0 +1,10 @@
+catalogue demo
+
+namespace demo
+{
+    struct tmpTelemetry
+    {
+        field Bool enabled = true
+    }
+}
+
